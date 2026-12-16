@@ -348,6 +348,13 @@ async function ensureSeeded(db) {
     }
     await setSetting(db, "catalog_28_v1", "1");
   }
+  if ((await getSetting(db, "catalog_28_v2")) === null) {
+    const now = Date.now();
+    for (const [ord, url] of [[1,"/sach/huong-dan-su-dung-gmetrix-ai-or-behind.html"],[2,"/sach/bi-kip-phong-thi-ky-nang-1.html"],[3,"/sach/pi-noi-tieng-anh-ky-nang-2.html"],[4,"/sach/xuong-ai-cua-pi-ky-nang-3.html"],[5,"/sach/tin-nay-that-khong-pi-ky-nang-4.html"],[6,"/sach/180-phut-cung-pi-ky-nang-5.html"],[7,"/sach/khong-ai-bi-bo-lai-pi-nhi-ky-nang-6.html"],[8,"/sach/ngay-1-ai-tao-sinh-la-gi.html"],[9,"/sach/ngay-2-da-phuong-thuc-cung-pi.html"],[10,"/sach/ngay-3-prompt-co-ban-cung-pi.html"],[11,"/sach/ngay-4-few-shot-va-suy-luan-tung-buoc.html"],[12,"/sach/ngay-5-vai-tro-va-ca-nhan-hoa-prompt.html"],[13,"/sach/ngay-6-prompt-anh-nhac-video.html"],[14,"/sach/ngay-7-chon-dung-cong-cu-ai.html"],[15,"/sach/ngay-8-pi-bia-roi-kiem-chung-thoi.html"],[16,"/sach/ngay-9-thien-kien-va-cong-bang.html"],[17,"/sach/ngay-10-dao-duc-va-an-toan-voi-ai.html"],[18,"/sach/ngay-11-ai-va-xa-hoi.html"],[19,"/sach/ngay-12-on-tong-hop-va-thi-thu.html"],[20,"/sach/luyen-thi-tap-1-khai-niem-va-da-phuong-thuc.html"],[21,"/sach/luyen-thi-tap-2-prompt-va-few-shot.html"],[22,"/sach/luyen-thi-tap-3-prompt-da-phuong-tien-va-chon-cong-cu.html"],[23,"/sach/luyen-thi-tap-4-kiem-chung-va-an-toan.html"],[24,"/sach/luyen-thi-tap-5-thi-thu-50-phut.html"],[25,"/sach/truyen-tranh-ai-or-behind-mien-3.html"],[26,"/sach/truyen-tranh-ai-or-behind-mien-1.html"],[27,"/sach/truyen-tranh-ai-or-behind-mien-2.html"],[28,"/sach/truyen-tranh-ai-or-behind-mien-4.html"]]) {
+      await db.prepare("UPDATE books SET url=?, visible=1, updated_at=? WHERE sort_order=?").bind(url, now, ord).run();
+    }
+    await setSetting(db, "catalog_28_v2", "1");
+  }
 }
 
 function toBook(row) {

@@ -1,0 +1,275 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Tin này thật không, Pi? — Kỹ năng 4 • AI or BEHIND 2026–2027</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;color:#17324a;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(1000px 600px at 15% -10%,#d8f3e6,transparent 55%),radial-gradient(900px 700px at 95% 110%,#ffe9bd,transparent 55%),linear-gradient(160deg,#e7f4ec,#b9dcc9 55%,#7fb8a4)}
+header{flex:none;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;padding:6px 10px 2px}
+header b{color:#0d5c4d;font-family:"Baloo 2",cursive;font-size:19px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input,textarea{font:inherit}
+button{border:2px solid #0d5c4d;border-radius:999px;padding:5px 13px;background:#fffdf7;color:#0d5c4d;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #0d5c4d66;white-space:nowrap}
+button:hover{background:#fff7d6}button:disabled{opacity:.4;cursor:default;box-shadow:none}
+#stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:4px 8px;container-type:size}
+/* Cuốn sách là container: mọi đơn vị cqw/cqh bên trong neo theo chính
+   cuốn sách, không neo theo màn hình. --u lấy phía chật hơn của trang
+   (chuẩn tập 1) nên màn hình thấp hay hẹp thì chữ và lề co theo,
+   nội dung không tràn đáy, không chồng đè. */
+#book{position:relative;width:min(99.5cqw,150cqh,1420px);aspect-ratio:1.5/1;max-height:100cqh;perspective:2200px;transition:transform .8s;container-type:size}
+#book.fold{transform:scale(.86) rotateY(-14deg)}
+.spread{position:absolute;inset:0;display:none;filter:drop-shadow(0 18px 28px #17324a55)}
+.spread.on{display:flex}
+.spread.single{justify-content:center}
+.page{--u:min(.54cqh,.36cqw);flex:1;min-width:0;min-height:0;background:radial-gradient(circle at 92% 4%,#d9f2e4 0 calc(var(--u)*16),transparent calc(var(--u)*17)),radial-gradient(circle at 4% 96%,#ffedc9 0 calc(var(--u)*14),transparent calc(var(--u)*15)),#fffdf4;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:calc(var(--u)*8) calc(var(--u)*8) calc(var(--u)*10.5);box-shadow:inset 0 0 0 calc(var(--u)*.8) rgba(13,92,77,.35),inset 0 0 0 calc(var(--u)*1.6) rgba(255,253,244,.9);overflow-wrap:break-word}
+.spread:not(.single) .page:first-child{padding-right:calc(var(--u)*11);border-radius:calc(var(--u)*3.6) calc(var(--u)*1.1) calc(var(--u)*1.1) calc(var(--u)*3.6)}
+.spread:not(.single) .page:last-child{padding-left:calc(var(--u)*11);border-radius:calc(var(--u)*1.1) calc(var(--u)*3.6) calc(var(--u)*3.6) calc(var(--u)*1.1)}
+.single .page{flex:0 0 50%;border-radius:calc(var(--u)*3.6);padding-left:calc(var(--u)*9);padding-right:calc(var(--u)*9)}
+.page::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--u)*6.5);pointer-events:none;z-index:1}
+.spread:not(.single) .page:first-child::after{right:0;background:linear-gradient(90deg,transparent,rgba(23,50,74,.16))}
+.spread:not(.single) .page:last-child::after{left:0;background:linear-gradient(-90deg,transparent,rgba(23,50,74,.16))}
+.page.artpage{padding:calc(var(--u)*6.5) calc(var(--u)*7) calc(var(--u)*6)}
+.spread:not(.single) .page.artpage:first-child{padding-right:calc(var(--u)*9)}
+.spread:not(.single) .page.artpage:last-child{padding-left:calc(var(--u)*9)}
+.single .page.artpage{padding:calc(var(--u)*6.5) calc(var(--u)*7.5) calc(var(--u)*6)}
+.page img.art{width:100%;flex:1;min-height:0;object-fit:contain;display:block;border-radius:calc(var(--u)*2.5)}
+.artcap{flex:none;align-self:center;margin-top:calc(var(--u)*2.2);background:#0d5c4d;color:#fff;padding:calc(var(--u)*.9) calc(var(--u)*3.8);border-radius:999px;font-size:calc(var(--u)*3.6);font-weight:700;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.artcap::first-letter{text-transform:uppercase}
+.folio{position:absolute;bottom:calc(var(--u)*2.6);z-index:2;background:#0d5c4d22;color:#0d5c4d;border-radius:999px;padding:calc(var(--u)*.5) calc(var(--u)*2.8);font-size:calc(var(--u)*3.4);font-weight:700}
+.folio.r{right:calc(var(--u)*3.6)}.folio.l{left:calc(var(--u)*3.6)}
+.fill{flex:1;min-height:0;display:flex;flex-direction:column}
+.letter{justify-content:space-evenly}
+.formpage,.reportpage{justify-content:space-evenly}
+#quiz{flex:1;justify-content:space-evenly}
+h1{font-family:"Baloo 2",cursive;font-size:calc(var(--u)*8.6);line-height:1.12;margin:0 0 calc(var(--u)*2.6);color:#0d5c4d}
+h2{color:#0d5c4d;margin:.2em 0 .5em;font-size:calc(var(--u)*6.4)}
+p,li{font-size:calc(var(--u)*4.35);line-height:1.45;margin:calc(var(--u)*1.1) 0}
+.small{font-size:calc(var(--u)*4);color:#4a6b7d}
+.card{background:#e9f7f0;border:calc(var(--u)*.55) solid #9fd8c2;border-radius:calc(var(--u)*4);padding:calc(var(--u)*3.2) calc(var(--u)*4);margin:calc(var(--u)*1.8) 0;font-size:calc(var(--u)*4.45);line-height:1.48}
+.fill>p{font-size:calc(var(--u)*4.55);line-height:1.5}
+.warn{background:#fff3d6;border-color:#f2c14e}.bad{background:#ffe4e0;border-color:#f0937f}.good{background:#e2f5e4;border-color:#7fc98a}
+.chip{display:inline-block;background:#0d5c4d;color:#fff;border-radius:999px;padding:calc(var(--u)*.8) calc(var(--u)*3.2);font-weight:700;font-size:calc(var(--u)*3.9)}
+.chargrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:calc(var(--u)*3);margin:calc(var(--u)*2.4) 0}
+.chargrid .card{margin:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2);font-size:calc(var(--u)*4.45);line-height:1.45;padding:calc(var(--u)*3.4) calc(var(--u)*4)}
+.chargrid .chip{align-self:flex-start;font-size:calc(var(--u)*3.85);padding:calc(var(--u)*.95) calc(var(--u)*3.5)}
+.chargrid b{color:#0d5c4d;font-family:"Baloo 2",cursive;font-size:calc(var(--u)*5.6);line-height:1.1}
+ol.toc{list-style:none;margin:calc(var(--u)*1.6) 0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*2.2);flex:1;min-height:0;justify-content:space-evenly}
+ol.toc li{flex:none;display:flex;justify-content:space-between;align-items:center;gap:calc(var(--u)*2.8);background:#e9f7f0;border:calc(var(--u)*.55) solid #9fd8c2;border-radius:calc(var(--u)*3.4);padding:calc(var(--u)*2.3) calc(var(--u)*3.6);cursor:pointer;margin:0;font-size:calc(var(--u)*4.45);line-height:1.35}
+ol.toc li:hover{background:#fff7d6}
+ol.toc li>span:first-child{min-width:0}
+ol.toc .pg{flex:none;background:#0d5c4d;color:#fff;border-radius:999px;padding:calc(var(--u)*.5) calc(var(--u)*2.8);font-size:calc(var(--u)*3.6);font-weight:700;white-space:nowrap}
+.term{margin:calc(var(--u)*1.8) 0;flex:1;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--u)*3.8) calc(var(--u)*4.4)}
+.term p{margin:calc(var(--u)*1.8) 0 0;font-size:calc(var(--u)*4.6);line-height:1.52}
+.term .chip{align-self:flex-start;font-size:calc(var(--u)*4.1);padding:calc(var(--u)*1) calc(var(--u)*3.6)}
+label{display:block;font-weight:700;margin:calc(var(--u)*2.4) 0 calc(var(--u)*.9);font-size:calc(var(--u)*4.15)}
+input[type=text],select,textarea{width:100%;padding:calc(var(--u)*1.9) calc(var(--u)*3);border:calc(var(--u)*.55) solid #9fd8c2;border-radius:calc(var(--u)*2.8);background:#fff;font-size:calc(var(--u)*4.2)}
+table{width:100%;border-collapse:collapse;font-size:calc(var(--u)*4.3)}
+td{padding:calc(var(--u)*2) calc(var(--u)*2.8);border-bottom:1px solid #cfe6da;vertical-align:top;line-height:1.4}
+td:first-child{font-weight:700;width:38%;border-radius:calc(var(--u)*1.8) 0 0 calc(var(--u)*1.8)}
+#flip{position:absolute;inset:0;pointer-events:none;display:none;z-index:5}
+#leaf{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#fffdf4,#efe6cf);box-shadow:0 0 30px #0005;transform-origin:left center}
+#nav{flex:none;display:flex;justify-content:center;gap:12px;align-items:center;padding:4px 10px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:#0d5c4d;font-weight:700}
+#thumbs{flex:none;display:none;flex-wrap:wrap;justify-content:center;gap:6px;padding:4px 14px 8px;max-width:1210px;margin:0 auto}
+#thumbs button{border-radius:12px;padding:5px 10px;font-size:13px}
+#zoomwrap{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center}
+#zoomwrap img{max-width:96vw;max-height:94vh;object-fit:contain}
+#quiz{display:flex;flex-direction:column;min-height:0}
+#quiz p{margin:calc(var(--u)*.9) 0}
+.opt{display:block;width:100%;text-align:left;border-radius:calc(var(--u)*3.4);margin:calc(var(--u)*1.5) 0;padding:calc(var(--u)*2.7) calc(var(--u)*3.8);background:#eef8f3;box-shadow:none;border:calc(var(--u)*.55) solid #bfe3d2;white-space:normal;font-size:calc(var(--u)*4.45);line-height:1.42;color:#17324a}
+.opt.right{background:#dff3df;border-color:#58a862}.opt.wrong{background:#ffe4e0;border-color:#e07a63}
+#quiz .card{margin:calc(var(--u)*1.6) 0;padding:calc(var(--u)*2.6) calc(var(--u)*3.6);font-size:calc(var(--u)*4.35)}
+.promo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(3,1fr);gap:calc(var(--u)*2.8);margin:calc(var(--u)*2.2) 0}
+.promo .card{margin:0;min-height:0;display:flex;flex-direction:column;justify-content:center;font-size:calc(var(--u)*4.15)}
+.backcover{background:linear-gradient(160deg,#0d5c4d,#14957b);color:#fff}
+.backcover h1,.backcover h2{color:#ffe9a8}
+.backcover .card{background:#ffffff22;border-color:#ffffff55;color:#fff}
+@media(max-width:760px){
+ header{justify-content:center;padding:5px 4px 2px;gap:4px}header b{display:none}
+ header button{padding:5px 8px;font-size:12.5px}
+ #stage{padding:3px 5px}
+ #book{width:min(99cqw,58cqh,540px);height:100cqh;aspect-ratio:auto}
+ .single .page{flex:1}
+ /* Trang dọc: --u neo theo chiều rộng trang (phía chật hơn) */
+ .page{--u:min(.5cqh,.88cqw);padding:calc(var(--u)*7.5) calc(var(--u)*7.5) calc(var(--u)*10)}
+ .page.artpage,.single .page.artpage{padding:calc(var(--u)*6) calc(var(--u)*5.5) calc(var(--u)*9);justify-content:center}
+ .page img.art{flex:none;height:auto;max-height:calc(100% - var(--u)*16)}
+ h1{font-size:calc(var(--u)*7.6)}
+ p,li,.card{font-size:calc(var(--u)*4.5)}
+ .chargrid{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,1fr);gap:calc(var(--u)*2.6)}
+ .chargrid .card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:calc(var(--u)*2.6);row-gap:calc(var(--u)*1.2);padding:calc(var(--u)*2.6) calc(var(--u)*3.4);font-size:calc(var(--u)*4.35)}
+ .chargrid .card>span:not(.chip){grid-column:1/-1}
+ .chargrid .chip{grid-row:1;grid-column:2}
+ .chargrid .chip{align-self:center;white-space:nowrap}
+ .backcover p{margin:calc(var(--u)*.8) 0}
+ .promo{margin:calc(var(--u)*1.6) 0;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,minmax(0,1fr));gap:calc(var(--u)*2)}
+ .promo .card{font-size:calc(var(--u)*4.25);line-height:1.38;padding:calc(var(--u)*2) calc(var(--u)*3.2)}
+ ol.toc{gap:calc(var(--u)*2)}
+ ol.toc li{font-size:calc(var(--u)*4.45)}
+ label{margin-top:calc(var(--u)*2)}
+ #nav button{padding:6px 16px}
+}
+</style></head><body>
+<header><b>🔎 Tin này thật không, Pi? — Kỹ năng 4</b>
+<button id="bThumbs">Mục lục</button><button id="bZoom">Phóng to</button><button id="bFull">Toàn màn hình</button><button id="bSound">Âm thanh: Tắt</button></header>
+<div id="thumbs"></div>
+<div id="stage"><div id="book"><div id="spreads"></div><div id="flip"><div id="leaf"></div></div></div></div>
+<div id="nav"><button id="bPrev">← Trước</button><span id="pos"></span><button id="bNext">Sau →</button></div>
+<div id="zoomwrap"><img id="zoomimg" alt="Trang truyện phóng to"></div>
+<script>
+const P=[]; // 18 pages html
+const art=(f,alt,cap=true)=>`<div class="page artpage"><img class="art" src="${f}" alt="${alt}">${cap?`<span class="artcap">${alt.split(': ').slice(1).join(': ')}</span>`:''}</div>`;
+P.push(art('/assets/ky-nang-4-00-feb3amzy.webp','Bìa: Tin này thật không, Pi?',false));
+P.push(`<div class="page"><div class="fill"><h1>Gặp gỡ bốn người bạn</h1>
+<p>Một tin “nghỉ học” lan khắp nhóm lớp — bốn bạn phải phá án: thật hay giả?</p>
+<div class="chargrid">
+<div class="card"><b>MINH</b><span>Tóc đen rối, balo cam. Nhanh tay — suýt nhanh hơn suy nghĩ.</span><span class="chip">Dừng lại 3 giây</span></div>
+<div class="card"><b>PI</b><span>Robot xanh mint, ăng-ten cam, mê kính lúp.</span><span class="chip">Kiểm chứng?</span></div>
+<div class="card"><b>LAN</b><span>Đuôi ngựa, kính tròn, điềm tĩnh, hay hỏi nguồn.</span><span class="chip">Nguồn đâu?</span></div>
+<div class="card"><b>TUẤN</b><span>Cao, tóc dựng, nhiệt tình chuyển tin nhất lớp.</span><span class="chip">Dám đính chính</span></div>
+</div>
+<div class="card warn"><b>Ba câu hỏi:</b> Nguồn ở đâu? Kiểm chứng chưa? Có dữ liệu cá nhân không?</div>
+</div></div>`);
+P.push(`<div class="page"><div class="fill"><h1>Mục lục</h1>
+<ol class="toc">
+<li data-go="3"><span>Tin nghỉ học lan trong nhóm lớp</span><span class="pg">tr. 4–5</span></li>
+<li data-go="5"><span>Bài AI có số liệu “xịn”</span><span class="pg">tr. 6–7</span></li>
+<li data-go="7"><span>Video bị cắt ghép</span><span class="pg">tr. 8–9</span></li>
+<li data-go="9"><span>Đính chính &amp; giữ kín dữ liệu</span><span class="pg">tr. 10–11</span></li>
+<li data-go="11"><span>Sổ tay của Pi</span><span class="pg">tr. 12–13</span></li>
+<li data-go="13"><span>Thực hành: Thám tử kiểm chứng</span><span class="pg">tr. 14–15</span></li>
+<li data-go="15"><span>Quiz 5 tình huống</span><span class="pg">tr. 16</span></li>
+<li data-go="16"><span>Lời nhắn của Pi</span><span class="pg">tr. 17</span></li>
+</ol>
+<div class="card"><b>Cách đọc:</b> bấm mép sách, nút Trước/Sau hoặc phím ← →. Chạm một mục để nhảy trang; “Phóng to” để xem rõ thoại.</div>
+</div></div>`);
+P.push(art('/assets/ky-nang-4-01-mstztj0n.webp','Trang 1: tin nghỉ học'));
+P.push(art('/assets/ky-nang-4-02-ns422a44.webp','Phân tích 1: dừng lại trước khi chia sẻ'));
+P.push(art('/assets/ky-nang-4-03-2rk407n5.webp','Trang 2: bài AI bịa số liệu'));
+P.push(art('/assets/ky-nang-4-04-zg9mtsr5.webp','Phân tích 2: AI viết hay chưa chắc đúng'));
+P.push(art('/assets/ky-nang-4-05-eejey6fs.webp','Trang 3: video cắt ghép'));
+P.push(art('/assets/ky-nang-4-06-8yvmwjmv.webp','Phân tích 3: ảnh, video giả thì sao'));
+P.push(art('/assets/ky-nang-4-07-fv3m2bmq.webp','Trang 4: đính chính, kết ấm'));
+P.push(art('/assets/ky-nang-4-08-grf47m3x.webp','Phân tích 4: đọc câu đúng nhất'));
+P.push(`<div class="page"><div class="fill" style="justify-content:space-between"><h1>📒 Sổ tay của Pi</h1>
+<p class="small">Phần 1 — Ba cái bẫy hay gặp nhất</p>
+<div class="card term"><span class="chip">Hallucination</span><p>AI “bịa” — tạo số liệu, trích dẫn nghe rất thật nhưng không có thật. Viết hay không có nghĩa là đúng.</p></div>
+<div class="card term"><span class="chip">PII</span><p>Dữ liệu cá nhân: họ tên đầy đủ, số điện thoại, địa chỉ, CCCD, mật khẩu, ảnh giấy tờ… Không đưa vào AI, của mình hay của bạn cũng vậy.</p></div>
+<div class="card term"><span class="chip">Deepfake</span><p>Ảnh, video, giọng nói do AI tạo hoặc chỉnh sửa. Dấu hiệu lạ chỉ là gợi ý — phải kiểm chứng nguồn, ngữ cảnh và kênh chính thức.</p></div>
+<p>Ba cái bẫy này đều có một điểm chung: <b>trông thật chưa chắc đã thật</b>. Trang bên là cách gỡ.</p>
+</div></div>`);
+P.push(`<div class="page"><div class="fill" style="justify-content:space-between"><h1>📒 Sổ tay của Pi</h1>
+<p class="small">Phần 2 — Cách kiểm chứng</p>
+<div class="card term"><span class="chip">Nguồn gốc</span><p>Nơi thông tin xuất phát đầu tiên. Ưu tiên nguồn chính thống: trang trường, cơ quan, sách, báo uy tín.</p></div>
+<div class="card term"><span class="chip">Kiểm chứng chéo</span><p>Đối chiếu ít nhất 2 nguồn độc lập — không phải hai bài sao chép nhau, cũng không phải hai người cùng chuyển một tin.</p></div>
+<div class="card warn term"><b>Quy tắc vàng:</b><p>Chưa kiểm chứng → không chia sẻ, ghi rõ “chưa chắc”, hỏi người lớn. Người dùng chịu trách nhiệm cuối cùng, không phải AI.</p></div>
+<div class="card good term"><b>Trước khi bấm chia sẻ, tự hỏi:</b><p>1. Nguồn ở đâu? &nbsp; 2. Kiểm chứng chưa? &nbsp; 3. Có dữ liệu cá nhân không?</p></div>
+</div></div>`);
+P.push(`<div class="page formpage"><h1>🕵️ Thám tử kiểm chứng</h1><p class="small">Chọn tình huống rồi điền — trang bên cập nhật ngay.</p>
+<label>Tình huống</label><select id="fSit"><option>Video “thầy hiệu trưởng thông báo nghỉ học” trong nhóm lớp</option><option>Bài AI viết kèm số liệu và trích dẫn rất “xịn”</option><option>Ảnh người nổi tiếng quảng cáo học bổng lạ</option><option>Tin nhắn trúng thưởng yêu cầu số điện thoại</option></select>
+<label>1. Nguồn đầu tiên ở đâu?</label><input type="text" id="fSrc" placeholder="Ai gửi? Kênh nào?">
+<label>2. Dữ kiện cần kiểm là gì?</label><input type="text" id="fFact" placeholder="Ví dụ: ngày nghỉ, con số, trích dẫn…">
+<label>3. Nguồn đối chiếu 1 (ưu tiên chính thống)</label><input type="text" id="fC1" placeholder="Trang trường / cơ quan / sách…">
+<label>4. Nguồn đối chiếu 2 (độc lập)</label><input type="text" id="fC2" placeholder="Nguồn khác, không sao chép nguồn 1">
+<label>5. Có dữ liệu cá nhân (PII) không?</label><select id="fPii"><option value="">— Chưa xét —</option><option value="no">Không có</option><option value="yes">Có — phải gỡ/giữ kín</option></select>
+<label>6. Quyết định của em</label><select id="fDec"><option value="">— Chưa quyết —</option><option value="hold">Chưa chia sẻ, kiểm chứng tiếp / hỏi người lớn</option><option value="share">Chia sẻ kèm nguồn đã kiểm chứng</option><option value="correct">Đính chính: tin chưa đúng</option></select></div>`);
+P.push(`<div class="page reportpage"><h1>📋 Bảng kết luận</h1><div id="report"></div>
+<p><button id="bCopy">Sao chép kết luận</button> <span id="copyMsg" class="small"></span></p>
+<div class="card"><b>Nhắc của Pi:</b> Thiếu nguồn đối chiếu hoặc còn PII thì chưa chia sẻ. Chưa chắc cứ ghi “chưa kiểm chứng” — đó là câu trả lời trung thực, không phải yếu.</div></div>`);
+P.push(`<div class="page quizpage"><h1>🎯 Quiz: Cách nào đúng nhất?</h1><div id="quiz"></div></div>`);
+P.push(`<div class="page"><div class="fill letter"><h1>💌 Lời nhắn của Pi</h1>
+<p>“Minh này, nhanh tay không bằng chắc tay. Trước khi bấm chia sẻ hay nộp bài, hỏi ba câu: <b>Nguồn ở đâu? Kiểm chứng chưa? Có dữ liệu cá nhân không?</b>”</p>
+<div class="card good"><b>Thử thách tuần này:</b> Chọn một tin em thấy trên mạng, điền trang Thám tử kiểm chứng (tr.14–15) và kể lại cho một người bạn. Nếu chưa chắc, ghi rõ “chưa kiểm chứng” và hỏi thầy cô.</div>
+<p>Trong phòng thi, gặp câu “cách nào đúng nhất”: loại đáp án nguy hiểm và tuyệt đối hóa (“luôn luôn”, “chắc chắn”, “không cần kiểm tra”) trước, rồi chọn cách an toàn, có kiểm chứng, giữ kín dữ liệu cá nhân.</p>
+<p><button id="bFold">Gập sách lại 📕</button></p></div></div>`);
+P.push(`<div class="page backcover"><div class="fill"><h1>Đọc tiếp cùng Pi</h1>
+<p>Nếu em thích phá án tin giả, hai tập này hợp nhất:</p>
+<div class="promo">
+<div class="card"><b>“Bức ảnh không có thật”</b><br>Miền 4 — nhận diện ảnh/video AI.</div>
+<div class="card"><b>“Pi ơi, cứu tớ!”</b><br>Miền 3 — tinh chỉnh prompt, kiểm chứng kết quả AI.</div>
+<div class="card"><b>Kỹ năng 1</b> — Làm bài Gmetrix bình tĩnh, đúng giờ.</div>
+<div class="card"><b>Kỹ năng 3</b> — Thực hành công cụ + kỹ năng số an toàn.</div>
+<div class="card"><b>Kỹ năng 5</b> — Dự án nhóm &amp; thuyết trình.</div>
+<div class="card"><b>Cả bộ truyện</b> — 4 miền + 6 kỹ năng, AI or BEHIND 2026–2027. <i>Đủ 10 tập — đọc trọn bộ cùng Pi</i></div>
+</div>
+<p style="margin-top:1.4cqh;flex:none">Kỹ năng 4 • Kiểm chứng &amp; đọc tình huống<br><b>“Chưa chắc thì đừng chia sẻ — hãy kiểm chứng.”</b></p></div></div>`);
+
+const spreadsEl=document.getElementById('spreads'),book=document.getElementById('book');
+let cur=0,sound=false;const mobile=()=>innerWidth<=760;
+function views(){ // list of [pageIdx...]
+ if(mobile())return P.map((_,i)=>[i]);
+ const v=[[0]];for(let i=1;i<P.length-1;i+=2)v.push([i,i+1]);v.push([P.length-1]);return v;}
+let V=views();
+function render(){V=views();cur=Math.max(0,Math.min(cur,V.length-1));
+ spreadsEl.innerHTML=V.map((v,vi)=>`<div class="spread ${v.length==1?'single':''} ${vi==cur?'on':''}">${v.map(i=>P[i]).join('')}</div>`).join('');
+ const pageEls=spreadsEl.querySelectorAll('.spread.on .page');
+ V[cur].forEach((pi,idx)=>{if(pi==0||pi==P.length-1||!pageEls[idx])return;
+  const s=document.createElement('span');s.className='folio '+((pi+1)%2?'r':'l');s.textContent=pi+1;pageEls[idx].appendChild(s);});
+ document.getElementById('pos').textContent=V[cur].map(i=>'Trang '+(i+1)).join(' – ')+' / '+P.length;
+ document.getElementById('bPrev').disabled=cur==0;document.getElementById('bNext').disabled=cur==V.length-1;
+ bindPractice();bindQuiz();bindFold();
+ document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>goPage(+el.dataset.go));
+ document.getElementById('thumbs').innerHTML=P.map((_,i)=>`<button data-p="${i}">Trang ${i+1}</button>`).join('');
+ document.querySelectorAll('#thumbs button').forEach(b=>b.onclick=()=>goPage(+b.dataset.p));}
+function goPage(p){const vi=V.findIndex(v=>v.includes(p));if(vi>=0)flipTo(vi);}
+function flipTo(n){if(n==cur||n<0||n>=V.length)return;const dir=n>cur?1:-1;
+ const f=document.getElementById('flip'),leaf=document.getElementById('leaf');
+ f.style.display='block';leaf.style.left=dir>0?'50%':'0';leaf.style.transformOrigin=dir>0?'left center':'right center';
+ leaf.style.transition='none';leaf.style.transform='rotateY(0deg)';
+ requestAnimationFrame(()=>{leaf.style.transition='transform .55s ease-in-out';leaf.style.transform=`rotateY(${dir>0?-180:180}deg)`;});
+ if(sound){try{const a=new(window.AudioContext||webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.setValueAtTime(600,a.currentTime);o.frequency.exponentialRampToValueAtTime(180,a.currentTime+.18);g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.2);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.22);}catch(e){}}
+ setTimeout(()=>{cur=n;f.style.display='none';render();},280);}
+document.getElementById('bNext').onclick=()=>flipTo(cur+1);
+document.getElementById('bPrev').onclick=()=>flipTo(cur-1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')flipTo(cur+1);if(e.key=='ArrowLeft')flipTo(cur-1);if(e.key=='Escape')document.getElementById('zoomwrap').style.display='none';});
+let dragX=null;
+book.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,select,textarea,a,li[data-go]'))return;dragX=e.clientX;});
+book.addEventListener('pointerup',e=>{if(dragX===null)return;const dx=e.clientX-dragX,r=book.getBoundingClientRect();
+ if(Math.abs(dx)>45)flipTo(cur+(dx<0?1:-1));
+ else if(e.clientX-r.left>r.width*.88)flipTo(cur+1);
+ else if(e.clientX-r.left<r.width*.12)flipTo(cur-1);dragX=null;});
+document.getElementById('bThumbs').onclick=()=>{const t=document.getElementById('thumbs');t.style.display=t.style.display=='flex'?'none':'flex';};
+document.getElementById('bFull').onclick=()=>document.documentElement.requestFullscreen?.();
+document.getElementById('bSound').onclick=e=>{sound=!sound;e.target.textContent='Âm thanh: '+(sound?'Bật':'Tắt');};
+document.getElementById('bZoom').onclick=()=>{const img=document.querySelector('.spread.on img.art');if(!img)return;
+ document.getElementById('zoomimg').src=img.src;document.getElementById('zoomwrap').style.display='flex';};
+document.getElementById('zoomwrap').onclick=e=>e.currentTarget.style.display='none';
+function bindFold(){const b=document.getElementById('bFold');if(b)b.onclick=()=>{book.classList.add('fold');setTimeout(()=>{book.classList.remove('fold');goPage(P.length-1);},750);};}
+/* practice */
+const state={fSit:'Video “thầy hiệu trưởng thông báo nghỉ học” trong nhóm lớp'};
+function bindPractice(){['fSit','fSrc','fFact','fC1','fC2','fPii','fDec'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
+ if(state[id]!==undefined)el.value=state[id];
+ el.oninput=el.onchange=()=>{state[id]=el.value;updateReport();};});updateReport();
+ const c=document.getElementById('bCopy');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(reportText());document.getElementById('copyMsg').textContent='Đã sao chép ✓';}catch(e){document.getElementById('copyMsg').textContent='Trình duyệt chưa cho sao chép — em bôi đen bảng để chép tay nhé.';}};}
+function verdict(){const s=state;const filled=[s.fSrc,s.fFact,s.fC1,s.fC2].filter(x=>x&&x.trim()).length;
+ if(s.fPii=='yes')return['bad','⛔ Dừng lại: có dữ liệu cá nhân — gỡ/giữ kín, không đưa vào AI, không chia sẻ.'];
+ if(s.fDec=='share'&&filled<4)return['warn','⚠️ Chưa đủ căn cứ để chia sẻ: cần nguồn đầu tiên + dữ kiện + 2 nguồn đối chiếu độc lập.'];
+ if(s.fDec=='share')return['good','✅ Có thể chia sẻ kèm nguồn đã kiểm chứng. Em vẫn chịu trách nhiệm cuối cùng.'];
+ if(s.fDec=='correct')return['good','✅ Đính chính là hành động dũng cảm. Nêu rõ nguồn chính thống khi đính chính.'];
+ if(s.fDec=='hold')return['good','✅ An toàn: chưa chia sẻ, kiểm chứng tiếp hoặc hỏi người lớn.'];
+ return['warn','🤔 Điền đủ các ô rồi chọn quyết định. Chưa chắc thì ghi “chưa kiểm chứng”.'];}
+function reportText(){const s=state,v=verdict()[1];
+ return `THÁM TỬ KIỂM CHỨNG\nTình huống: ${s.fSit||''}\nNguồn đầu tiên: ${s.fSrc||'(chưa điền)'}\nDữ kiện cần kiểm: ${s.fFact||'(chưa điền)'}\nNguồn đối chiếu 1: ${s.fC1||'(chưa điền)'}\nNguồn đối chiếu 2: ${s.fC2||'(chưa điền)'}\nDữ liệu cá nhân: ${s.fPii=='yes'?'Có — giữ kín':s.fPii=='no'?'Không có':'(chưa xét)'}\nKết luận: ${v}`;}
+function updateReport(){const r=document.getElementById('report');if(!r)return;const s=state,[cls,v]=verdict();
+ const row=(k,val,c)=>`<tr><td style="background:${c}">${k}</td><td>${val?val.replace(/</g,'&lt;'):'<span class=small>(chưa điền)</span>'}</td></tr>`;
+ r.innerHTML=`<table>${row('Tình huống',s.fSit,'#e9f7f0')}${row('Nguồn đầu tiên',s.fSrc,'#fff3d6')}${row('Dữ kiện cần kiểm',s.fFact,'#ffe9f3')}${row('Đối chiếu 1',s.fC1,'#e2f5e4')}${row('Đối chiếu 2',s.fC2,'#e3ecff')}${row('Dữ liệu cá nhân',s.fPii=='yes'?'Có — giữ kín':s.fPii=='no'?'Không có':'','#ffe4e0')}</table><div class="card ${cls}"><b>${v}</b></div>`;}
+/* quiz */
+const Q=[
+{q:'Nhóm lớp lan video “hiệu trưởng thông báo nghỉ học”, chưa thấy trên trang trường. Cách đúng nhất?',o:['Chuyển ngay cho cả lớp kẻo bạn đến trường oan','Chưa chia sẻ; kiểm tra kênh chính thức của trường và hỏi thầy cô','Chắc chắn là giả vì video hơi mờ','Gửi thêm số điện thoại của mình để mọi người xác nhận'],a:1,e:'Chưa có nguồn chính thống thì chưa chia sẻ. Video mờ chỉ là gợi ý, không kết luận chắc chắn được.'},
+{q:'Bài AI viết có số liệu và trích dẫn trông rất chuyên nghiệp. Em nên làm gì trước khi nộp?',o:['Nộp luôn, AI viết hay là đúng','Xóa hết số liệu cho an toàn','Mở trích dẫn kiểm tra, đối chiếu ít nhất 2 nguồn độc lập','Đổi tên tác giả trích dẫn cho khác đi'],a:2,e:'AI có thể bịa số liệu/trích dẫn (hallucination). Người nộp bài chịu trách nhiệm cuối cùng.'},
+{q:'AI hỏi xin họ tên đầy đủ, số điện thoại và địa chỉ nhà để “làm bài tốt hơn”. Cách đúng nhất?',o:['Gửi đủ để AI hiểu mình','Chỉ gửi số điện thoại thôi','Không gửi dữ liệu cá nhân; mô tả chung chung là đủ','Gửi của bạn cùng lớp thay mình'],a:2,e:'Dữ liệu cá nhân (PII) không đưa vào AI — của mình hay của bạn đều vậy.'},
+{q:'Một ảnh có bàn tay trông lạ. Kết luận nào thận trọng nhất?',o:['Tay lạ là chắc chắn ảnh giả','Ảnh thật luôn luôn không có lỗi','Đó chỉ là dấu hiệu gợi ý; kiểm chứng nguồn, ngữ cảnh, kênh chính thức','Chia sẻ kèm dòng “chắc chắn giả”'],a:2,e:'Không có dấu hiệu tuyệt đối cho deepfake. Phải kiểm chứng nguồn và ngữ cảnh.'},
+{q:'Câu hỏi “cách nào đúng nhất” có đáp án chứa “luôn luôn / chắc chắn / không cần kiểm tra”. Em xử lý sao?',o:['Chọn ngay vì nghe mạnh mẽ','Cẩn thận: loại đáp án nguy hiểm, tuyệt đối hóa trước','Chọn đáp án dài nhất','Bỏ qua câu này'],a:1,e:'Từ tuyệt đối hóa thường là bẫy. Chọn cách an toàn, có kiểm chứng.'}];
+let qi=0,qAns={};
+function bindQuiz(){const el=document.getElementById('quiz');if(!el)return;const item=Q[qi],sel=qAns[qi];
+ const done=Object.keys(qAns).length,score=Q.filter((x,i)=>qAns[i]==x.a).length;
+ el.innerHTML=`<p class="small">Câu ${qi+1}/5 • Đã làm ${done}/5 • Đúng ${score}</p><p><b>${item.q}</b></p>`+
+ item.o.map((o,i)=>`<button class="opt ${sel!==undefined?(i==item.a?'right':i==sel?'wrong':''):''}" data-i="${i}">${'ABCD'[i]}. ${o}</button>`).join('')+
+ (sel!==undefined?`<div class="card ${sel==item.a?'good':'warn'}">${sel==item.a?'✅ Đúng rồi!':'💡 Chưa đúng, không sao — đọc giải thích rồi thử lại nhé.'}<br>${item.e}</div>`:'')+
+ `<p><button id="qPrev" ${qi==0?'disabled':''}>← Câu trước</button> <button id="qNext" ${qi==4?'disabled':''}>Câu tiếp →</button> <button id="qRetry">Làm lại</button></p>`+
+ (done==5?`<div class="card good"><b>Hoàn thành ${score}/5.</b> ${score==5?'Thám tử kiểm chứng chính hiệu!':'Xem lại câu chưa đúng ở trên, em làm lại thoải mái.'}</div>`:'');
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{qAns[qi]=+b.dataset.i;bindQuiz();});
+ const pv=document.getElementById('qPrev'),nx=document.getElementById('qNext'),rt=document.getElementById('qRetry');
+ if(pv)pv.onclick=()=>{qi--;bindQuiz();};if(nx)nx.onclick=()=>{qi++;bindQuiz();};
+ if(rt)rt.onclick=()=>{qi=0;qAns={};bindQuiz();};}
+addEventListener('resize',()=>{const p=V[cur][0];render();const n=V.findIndex(v=>v.includes(p));if(n>=0&&n!=cur){cur=n;render();}});
+render();{const p=+new URLSearchParams(location.search).get('p');if(p>=1&&p<=P.length){cur=V.findIndex(v=>v.includes(p-1));render();}}
+</script></body></html>
